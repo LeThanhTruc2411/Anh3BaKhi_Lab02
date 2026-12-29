@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -26,6 +26,11 @@
       <x:String>System.Reflection</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.Activities.System.Orchestrator.Bindings.Contracts</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -58,13 +63,189 @@
       <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
       <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
       <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="903.2,502.0566666666666" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1278,3840.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_VoucherCodeNormalized" />
+      <Variable x:TypeArguments="x:String" Name="str_MemberTierNormalized" />
+      <Variable x:TypeArguments="x:String" Name="str_RegionNormalized" />
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="int_Total" />
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="int_Discount" />
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="int_ShipFee" />
+      <Variable x:TypeArguments="x:String" Name="str_VoucherStatus" />
+      <Variable x:TypeArguments="x:Boolean" Default="[False]" Name="bool_IsExpress" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="dbl_WeightKg" />
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="int_OrderValue" />
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="int_FreeShipThreshold" />
+      <Variable x:TypeArguments="x:String" Name="str_IsExpress" />
+      <Variable x:TypeArguments="x:String" Name="str_VoucherCode" />
+      <Variable x:TypeArguments="x:String" Name="str_MemberTier" />
+      <Variable x:TypeArguments="x:String" Name="str_Region" />
+      <Variable x:TypeArguments="x:String" Name="str_WeightKg" />
+      <Variable x:TypeArguments="x:String" Name="str_OrderValue" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="486.4,3817.6" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="484.8,3041.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="UELMart_FreeShipThreshold" CacheStrategy="None" DisplayName="Get Asset" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="451.2,175.2" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
+            <ui:GetRobotAsset.Value>
+              <OutArgument x:TypeArguments="x:Int32">[int_FreeShipThreshold]</OutArgument>
+            </ui:GetRobotAsset.Value>
+          </ui:GetRobotAsset>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;FreeShipThreshold=&quot; &amp; int_FreeShipThreshold.ToString]" />
+          <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="451.2,273.6" sap2010:WorkflowViewState.IdRef="InputDialog_2" IsPassword="False" Label="Please enter OrderValue (VND):" Title="UELMart - Order Information" TopMost="False">
+            <ui:InputDialog.Result>
+              <OutArgument x:TypeArguments="x:String">[str_OrderValue]</OutArgument>
+            </ui:InputDialog.Result>
+          </ui:InputDialog>
+          <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="451.2,273.6" sap2010:WorkflowViewState.IdRef="InputDialog_3" IsPassword="False" Label="Please enter WeightKg (kg):" Title="UELMart - Order Information" TopMost="False">
+            <ui:InputDialog.Result>
+              <OutArgument x:TypeArguments="x:String">[str_WeightKg]</OutArgument>
+            </ui:InputDialog.Result>
+          </ui:InputDialog>
+          <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="451.2,273.6" sap2010:WorkflowViewState.IdRef="InputDialog_4" IsPassword="False" Label="Please enter Region (HCM/MienNam/MienTrung/MienBac/HaiDao):" Title="UELMart - Order Information" TopMost="False">
+            <ui:InputDialog.Result>
+              <OutArgument x:TypeArguments="x:String">[str_Region]</OutArgument>
+            </ui:InputDialog.Result>
+          </ui:InputDialog>
+          <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="451.2,273.6" sap2010:WorkflowViewState.IdRef="InputDialog_5" IsPassword="False" Label="Please enter MemberTier (Standard/Silver/Gold):" Title="UELMart - Order Information" TopMost="False">
+            <ui:InputDialog.Result>
+              <OutArgument x:TypeArguments="x:String">[str_MemberTier]</OutArgument>
+            </ui:InputDialog.Result>
+          </ui:InputDialog>
+          <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="451.2,273.6" sap2010:WorkflowViewState.IdRef="InputDialog_6" IsPassword="False" Label="Please enter VoucherCode (UEL10/NEWBIE50K/FREESHIP):" Title="UELMart - Order Information" TopMost="False">
+            <ui:InputDialog.Result>
+              <OutArgument x:TypeArguments="x:String">[str_VoucherCode]</OutArgument>
+            </ui:InputDialog.Result>
+          </ui:InputDialog>
+          <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="451.2,273.6" sap2010:WorkflowViewState.IdRef="InputDialog_7" IsPassword="False" Label="IsExpress? Enter True or False:" Title="UELMart - Order Information" TopMost="False">
+            <ui:InputDialog.Result>
+              <OutArgument x:TypeArguments="x:String">[str_IsExpress]</OutArgument>
+            </ui:InputDialog.Result>
+          </ui:InputDialog>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ValidateInput - Invoke Workflow File (ValidateInput.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="ValidateInput.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolIsExpress">[bool_IsExpress]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_strVoucherCode">[str_VoucherCodeNormalized]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_strMemberTier">[str_MemberTierNormalized]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_strRegion">[str_RegionNormalized]</OutArgument>
+              <OutArgument x:TypeArguments="x:Double" x:Key="out_dblWeightKg">[dbl_WeightKg]</OutArgument>
+              <OutArgument x:TypeArguments="x:Int32" x:Key="out_intOrderValue">[int_OrderValue]</OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strIsExpress">[str_IsExpress]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strVoucherCode">[str_VoucherCode]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strMemberTier">[str_MemberTier]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strRegion">[str_Region]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strWeightKg">[str_WeightKg]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strOrderValue">[str_OrderValue]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Input validation completed.&quot;]" />
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="CalcShippingFee - Invoke Workflow File (CalcShippingFee.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="CalcShippingFee.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <OutArgument x:TypeArguments="x:Int32" x:Key="out_ShipFee">[int_ShipFee]</OutArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_FreeShipThreshold">[int_FreeShipThreshold]</InArgument>
+              <InArgument x:TypeArguments="x:Boolean" x:Key="in_IsExpress">[bool_IsExpress]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_VoucherCode">[str_VoucherCodeNormalized]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_MemberTier">[str_MemberTierNormalized]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Region">[str_RegionNormalized]</InArgument>
+              <InArgument x:TypeArguments="x:Double" x:Key="in_WeightKg">[dbl_WeightKg]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_OrderValue">[int_OrderValue]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="CalcDiscount - Invoke Workflow File (CalcDiscount.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="CalcDiscount.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_VoucherStatus">[str_VoucherStatus]</OutArgument>
+              <OutArgument x:TypeArguments="x:Int32" x:Key="out_Discount">[int_Discount]</OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_VoucherCode">[str_VoucherCodeNormalized]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_MemberTier">[str_MemberTierNormalized]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_OrderValue">[int_OrderValue]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_7">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[int_Total]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[int_OrderValue - int_Discount + int_ShipFee]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="451.2,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;===== KẾT QUẢ ĐƠN HÀNG =====&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Giá trị đơn hàng: &quot; &amp; int_OrderValue.ToString(&quot;N0&quot;) &amp; &quot; VND&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Phí vận chuyển: &quot; &amp; int_ShipFee.ToString(&quot;N0&quot;) &amp; &quot; VND&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Giảm giá: &quot; &amp; int_Discount.ToString(&quot;N0&quot;) &amp; &quot; VND&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Trạng thái voucher: &quot; &amp; str_VoucherStatus &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;------------------------------&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;TỔNG THANH TOÁN: &quot; &amp; int_Total.ToString(&quot;N0&quot;) &amp; &quot; VND&quot;]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,625.6" sap2010:WorkflowViewState.IdRef="Sequence_9">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If Condition="[exception.GetType().FullName = &quot;UiPath.Core.BusinessRuleException&quot;]" sap:VirtualizedContainerService.HintSize="451.2,565.6" sap2010:WorkflowViewState.IdRef="If_1">
+                <If.Then>
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[&quot;THÔNG BÁO LỖI NGHIỆP VỤ!&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;exception.Message]" />
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,230.4" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;THÔNG BÁO LỖI HỆ THỐNG!&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;exception.Message]" />
+                    <Rethrow sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                  </Sequence>
+                </If.Else>
+              </If>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="484.8,24.8" sap2010:WorkflowViewState.IdRef="Sequence_7">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
   </Sequence>
 </Activity>
