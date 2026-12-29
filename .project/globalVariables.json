@@ -1,0 +1,26 @@
+[
+  {
+    "Constant": true,
+    "Name": "gc_MaxDiscountRate",
+    "TypeFullyQualifiedName": "System.Double, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+    "UnresolvedTypeFullyQualifiedName": null,
+    "Expression": "0.15",
+    "IsLiteral": true
+  },
+  {
+    "Constant": true,
+    "Name": "gc_GoldRate",
+    "TypeFullyQualifiedName": "System.Double, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+    "UnresolvedTypeFullyQualifiedName": null,
+    "Expression": "0.05",
+    "IsLiteral": true
+  },
+  {
+    "Constant": true,
+    "Name": "gc_SilverRate",
+    "TypeFullyQualifiedName": "System.Double, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+    "UnresolvedTypeFullyQualifiedName": null,
+    "Expression": "0.03",
+    "IsLiteral": false
+  }
+]
