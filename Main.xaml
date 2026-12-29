@@ -148,6 +148,7 @@
               <OutArgument x:TypeArguments="x:String">[str_IsExpress]</OutArgument>
             </ui:InputDialog.Result>
           </ui:InputDialog>
+          <ui:LogMessage DisplayName="Log raw input values" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Raw inputs: OrderValue='&quot; &amp; If(str_OrderValue, &quot;&quot;) &amp; &quot;', WeightKg='&quot; &amp; If(str_WeightKg, &quot;&quot;) &amp; &quot;', Region='&quot; &amp; If(str_Region, &quot;&quot;) &amp; &quot;', MemberTier='&quot; &amp; If(str_MemberTier, &quot;&quot;) &amp; &quot;', Voucher='&quot; &amp; If(str_VoucherCode, &quot;&quot;) &amp; &quot;', IsExpress='&quot; &amp; If(str_IsExpress, &quot;&quot;) &amp; &quot;'&quot;]" />
           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ValidateInput - Invoke Workflow File (ValidateInput.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="ValidateInput.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolIsExpress">[bool_IsExpress]</OutArgument>
@@ -164,7 +165,7 @@
               <InArgument x:TypeArguments="x:String" x:Key="in_strOrderValue">[str_OrderValue]</InArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Input validation completed.&quot;]" />
+          <ui:LogMessage DisplayName="Log Validated Main Values" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;ValidateInput completed. Main values: OrderValue=&quot; &amp; int_OrderValue.ToString &amp; &quot;, WeightKg=&quot; &amp; dbl_WeightKg.ToString &amp; &quot;, Region=&quot; &amp; str_RegionNormalized &amp; &quot;, MemberTier=&quot; &amp; str_MemberTierNormalized &amp; &quot;, Voucher=&quot; &amp; str_VoucherCodeNormalized &amp; &quot;, IsExpress=&quot; &amp; bool_IsExpress.ToString]" />
           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="CalcShippingFee - Invoke Workflow File (CalcShippingFee.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="CalcShippingFee.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <OutArgument x:TypeArguments="x:Int32" x:Key="out_ShipFee">[int_ShipFee]</OutArgument>
@@ -209,7 +210,7 @@
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <If Condition="[exception.GetType().FullName = &quot;UiPath.Core.BusinessRuleException&quot;]" sap:VirtualizedContainerService.HintSize="451.2,565.6" sap2010:WorkflowViewState.IdRef="If_1">
+              <If Condition="[TypeOf exception Is UiPath.Core.BusinessRuleException]" DisplayName="Classify caught exception" sap:VirtualizedContainerService.HintSize="451.2,565.6" sap2010:WorkflowViewState.IdRef="If_1">
                 <If.Then>
                   <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
                     <sap:WorkflowViewStateService.ViewState>
@@ -217,7 +218,8 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[&quot;THÔNG BÁO LỖI NGHIỆP VỤ!&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;exception.Message]" />
+                    <ui:LogMessage DisplayName="Log Business Error" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Business Error: &quot; &amp; exception.Message]" />
+                    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Show Business Error" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[&quot;THÔNG BÁO LỖI NGHIỆP VỤ!&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;exception.Message]" />
                   </Sequence>
                 </If.Then>
                 <If.Else>
@@ -228,8 +230,9 @@
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;THÔNG BÁO LỖI HỆ THỐNG!&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;exception.Message]" />
-                    <Rethrow sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                    <ui:LogMessage DisplayName="Log System Error" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Error" Message="[&quot;System Error: &quot; &amp; exception.ToString]" />
+                    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Show System Error" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;THÔNG BÁO LỖI HỆ THỐNG!&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;exception.Message]" />
+                    <Rethrow DisplayName="Rethrow system error" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
                   </Sequence>
                 </If.Else>
               </If>

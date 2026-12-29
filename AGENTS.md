@@ -37,3 +37,20 @@ Type: Process · Target: Windows · Expressions: VisualBasic · Studio: 27.0.208
   ask the user to run `uip login`. It opens a browser, so you can't complete it yourself.
   Non-interactive alternative: `uip login --client-id <id> --client-secret <secret>`.
 - **No user to ask** (headless or CI) — stop and report the blocker. Don't install, publish, or guess.
+
+<!-- PROJECT-CONTEXT:START -->
+<!-- discovery-metadata: cs=0 xaml=4 deps=1 -->
+
+# Project Context
+
+- Project root: `D:\\UiPath\\Anh3BaKhi_Lab02`
+- Project: `Anh3BaKhi_Lab02` — Windows Process, Visual Basic expressions, Studio `27.0.208.0`, target framework `Windows`.
+- Entry point: `Main.xaml`.
+- Workflows present: `Main.xaml`, `ValidateInput.xaml`, `CalcShippingFee.xaml`, `CalcDiscount.xaml`.
+- Coded workflows/source files: none (`.cs=0`, excluding `.local` and `.codedworkflows`).
+- Dependency count: 1 — `UiPath.System.Activities [26.12.0]`.
+- Global constants: `gc_MaxDiscountRate=0.15`, `gc_GoldRate=0.05`, `gc_SilverRate=0.03`.
+- Existing project contract: preserve workflow names, Visual Basic, Windows target framework, dependency versions, asset `UELMart_FreeShipThreshold` in folder `Shared`, and existing workflow argument mappings.
+- Validation/build requirement: after workflow edits, run per-file `uip rpa validate` and then project-level `uip rpa build`.
+- Runtime constraint: do not run `Main.xaml` automatically because it uses interactive Input Dialog activities; the user runs the manual test cases in Studio.
+<!-- PROJECT-CONTEXT:END -->

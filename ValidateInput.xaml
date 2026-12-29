@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="ValidateInput" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="ValidateInput" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_boolIsExpress" Type="OutArgument(x:Boolean)" />
     <x:Property Name="out_strVoucherCode" Type="OutArgument(x:String)" />
@@ -16,6 +16,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>847.6,584</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ValidateInput_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -99,11 +100,20 @@
       <AssemblyReference>UiPath.Platform</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ValidateInput" sap:VirtualizedContainerService.HintSize="507.6,2915.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="ValidateInput" sap:VirtualizedContainerService.HintSize="847.6,4633.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="str_ExpressTrim" />
       <Variable x:TypeArguments="x:String" Name="str_WeightTrim" />
       <Variable x:TypeArguments="x:String" Name="str_OrderValTrim" />
+      <Variable x:TypeArguments="x:Double" Name="dbl_WeightParsed" />
+      <Variable x:TypeArguments="x:Boolean" Name="bool_IsExpressParsed" />
+      <Variable x:TypeArguments="x:Boolean" Name="bool_WeightValid" />
+      <Variable x:TypeArguments="x:Boolean" Name="bool_IsExpressValid" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -115,7 +125,7 @@
         <OutArgument x:TypeArguments="x:String">[str_OrderValTrim]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">[if(in_strOrderValue, """").Trim]</InArgument>
+        <InArgument x:TypeArguments="x:String">[If(in_strOrderValue, String.Empty).Trim]</InArgument>
       </Assign.Value>
     </Assign>
     <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
@@ -131,7 +141,7 @@
         <OutArgument x:TypeArguments="x:String">[out_strRegion]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">[if(in_strRegion, "").Trim.ToUpper]</InArgument>
+        <InArgument x:TypeArguments="x:String">[if(in_strRegion, "").Trim.ToUpperInvariant]</InArgument>
       </Assign.Value>
     </Assign>
     <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
@@ -139,7 +149,7 @@
         <OutArgument x:TypeArguments="x:String">[out_strMemberTier]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">[If(in_strMemberTier, "").Trim.ToUpper]</InArgument>
+        <InArgument x:TypeArguments="x:String">[If(in_strMemberTier, "").Trim.ToUpperInvariant]</InArgument>
       </Assign.Value>
     </Assign>
     <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
@@ -147,7 +157,7 @@
         <OutArgument x:TypeArguments="x:String">[out_strVoucherCode]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">[If(in_strVoucherCode, "").Trim.ToUpper]</InArgument>
+        <InArgument x:TypeArguments="x:String">[If(in_strVoucherCode, "").Trim.ToUpperInvariant]</InArgument>
       </Assign.Value>
     </Assign>
     <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_6">
@@ -158,19 +168,81 @@
         <InArgument x:TypeArguments="x:String">[If(in_strIsExpress, "").Trim]</InArgument>
       </Assign.Value>
     </Assign>
-    <If Condition="[Not Int32.TryParse(str_OrderValTrim, out_intOrderValue) OrElse out_intOrderValue &lt; 0]" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_1">
+    <ui:LogMessage DisplayName="Log normalized OrderValue" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;OrderValue after Trim='&quot; &amp; str_OrderValTrim &amp; &quot;'&quot;]" />
+    <If Condition="[String.IsNullOrWhiteSpace(str_OrderValTrim)]" DisplayName="Validate OrderValue required" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_8">
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_15">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;OrderValue không hợp lệ (phải là số nguyên &gt;= 0).&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
+          <Throw DisplayName="Throw missing OrderValue" Exception="[New UiPath.Core.BusinessRuleException(&quot;OrderValue không hợp lệ: không được để trống; phải là số nguyên không âm.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_11" />
         </Sequence>
       </If.Then>
     </If>
-    <If Condition="[Not Double.TryParse(&#xA;    str_WeightTrim,&#xA;    NumberStyles.Float,&#xA;    CultureInfo.InvariantCulture,&#xA;    out_dblWeightKg&#xA;) OrElse out_dblWeightKg &lt;= 0]" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_2">
+    <TryCatch DisplayName="Parse OrderValue" sap:VirtualizedContainerService.HintSize="486.4,625.6" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="484.8,225.6" sap2010:WorkflowViewState.IdRef="Sequence_12">
+          <Assign DisplayName="Assign parsed OrderValue" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_13">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[out_intOrderValue]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[Int32.Parse(str_OrderValTrim, NumberStyles.Integer, CultureInfo.InvariantCulture)]</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:FormatException" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:FormatException">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:FormatException" Name="formatException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,173.6" sap2010:WorkflowViewState.IdRef="Sequence_13">
+              <Throw DisplayName="Throw invalid OrderValue" Exception="[New UiPath.Core.BusinessRuleException(&quot;OrderValue không hợp lệ: phải là số nguyên không âm.&quot;)]" sap:VirtualizedContainerService.HintSize="451.2,113.6" sap2010:WorkflowViewState.IdRef="Throw_9" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+        <Catch x:TypeArguments="s:OverflowException" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+          <ActivityAction x:TypeArguments="s:OverflowException">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:OverflowException" Name="overflowException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,173.6" sap2010:WorkflowViewState.IdRef="Sequence_14">
+              <Throw DisplayName="Throw overflow OrderValue" Exception="[New UiPath.Core.BusinessRuleException(&quot;OrderValue không hợp lệ: phải là số nguyên không âm.&quot;)]" sap:VirtualizedContainerService.HintSize="451.2,113.6" sap2010:WorkflowViewState.IdRef="Throw_10" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <If Condition="[out_intOrderValue &lt; 0]" DisplayName="Validate non-negative OrderValue" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_6">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_9">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;OrderValue không hợp lệ: phải là số nguyên không âm.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_7" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <Assign DisplayName="Parse WeightKg" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_11">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[bool_WeightValid]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Double.TryParse(str_WeightTrim, NumberStyles.Float, CultureInfo.InvariantCulture, dbl_WeightParsed)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[Not bool_WeightValid]" DisplayName="Validate WeightKg format" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
           <sap:WorkflowViewStateService.ViewState>
@@ -178,11 +250,31 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;WeightKg không hợp lệ (phải là số thực &gt; 0).&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
+          <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;WeightKg không hợp lệ: phải là số hữu hạn lớn hơn 0.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
         </Sequence>
       </If.Then>
     </If>
-    <If Condition="[Not {&quot;HCM&quot;, &quot;MIENNAM&quot;, &quot;MIENTRUNG&quot;, &quot;MIENBAC&quot;, &quot;HAIDAO&quot;}.Contains(out_strRegion)]" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_3">
+    <Assign DisplayName="Assign parsed WeightKg" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Double">[out_dblWeightKg]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Double">[Double.Parse(str_WeightTrim, NumberStyles.Float, CultureInfo.InvariantCulture)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[out_dblWeightKg &lt;= 0 OrElse Double.IsNaN(out_dblWeightKg) OrElse Double.IsInfinity(out_dblWeightKg)]" DisplayName="Validate finite positive WeightKg" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_7">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;WeightKg không hợp lệ: phải là số hữu hạn lớn hơn 0.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_8" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[Not {&quot;HCM&quot;, &quot;MIENNAM&quot;, &quot;MIENTRUNG&quot;, &quot;MIENBAC&quot;, &quot;HAIDAO&quot;}.Contains(out_strRegion)]" DisplayName="Validate Region" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_3">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <sap:WorkflowViewStateService.ViewState>
@@ -190,7 +282,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;Region không hợp lệ (chỉ nhận HCM, MienNam, MienTrung, MienBac, HaiDao).&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_4" />
+          <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;Region không hợp lệ: '&quot; &amp; out_strRegion &amp; &quot;'. Các vùng hợp lệ: HCM, MIENNAM, MIENTRUNG, MIENBAC, HAIDAO.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_4" />
         </Sequence>
       </If.Then>
     </If>
@@ -206,7 +298,15 @@
         </Sequence>
       </If.Then>
     </If>
-    <If Condition="[Not Boolean.TryParse(str_ExpressTrim, out_boolIsExpress)]" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_5">
+    <Assign DisplayName="Parse IsExpress" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_12">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[bool_IsExpressValid]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Boolean.TryParse(str_ExpressTrim, bool_IsExpressParsed)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[Not bool_IsExpressValid]" DisplayName="Validate IsExpress format" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_5">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_8">
           <sap:WorkflowViewStateService.ViewState>
@@ -218,6 +318,14 @@
         </Sequence>
       </If.Then>
     </If>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;ValidateInput thành công: OrderValue=&quot; &amp;&#xD;&#xA;out_intOrderValue.ToString &amp;&#xD;&#xA;&quot;, WeightKg=&quot; &amp;&#xD;&#xA;out_dblWeightKg.ToString &amp;&#xD;&#xA;&quot;, Region=&quot; &amp;&#xD;&#xA;out_strRegion &amp;&#xD;&#xA;&quot;, MemberTier=&quot; &amp;&#xD;&#xA;out_strMemberTier &amp;&#xD;&#xA;&quot;, Voucher=&quot; &amp;&#xD;&#xA;out_strVoucherCode &amp;&#xD;&#xA;&quot;, IsExpress=&quot; &amp;&#xD;&#xA;out_boolIsExpress.ToString]" />
+    <Assign DisplayName="Assign parsed IsExpress" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_9">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolIsExpress]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Boolean.Parse(str_ExpressTrim)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log ValidateInput success" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;ValidateInput thành công: OrderValue=&quot; &amp;&#xA;out_intOrderValue.ToString &amp;&#xA;&quot;, WeightKg=&quot; &amp;&#xA;out_dblWeightKg.ToString &amp;&#xA;&quot;, Region=&quot; &amp;&#xA;out_strRegion &amp;&#xA;&quot;, MemberTier=&quot; &amp;&#xA;out_strMemberTier &amp;&#xA;&quot;, Voucher=&quot; &amp;&#xA;out_strVoucherCode &amp;&#xA;&quot;, IsExpress=&quot; &amp;&#xA;out_boolIsExpress.ToString]" />
   </Sequence>
 </Activity>
