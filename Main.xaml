@@ -79,7 +79,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1278,3840.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1075.6000000000001,4370.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="str_VoucherCodeNormalized" />
       <Variable x:TypeArguments="x:String" Name="str_MemberTierNormalized" />
@@ -104,9 +104,9 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="486.4,3817.6" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="486.4,4347.2" sap2010:WorkflowViewState.IdRef="TryCatch_2">
       <TryCatch.Try>
-        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="484.8,3041.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="484.8,3216" sap2010:WorkflowViewState.IdRef="Sequence_5">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -195,7 +195,7 @@
               <InArgument x:TypeArguments="x:Int32">[int_OrderValue - int_Discount + int_ShipFee]</InArgument>
             </Assign.Value>
           </Assign>
-          <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="451.2,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;===== KẾT QUẢ ĐƠN HÀNG =====&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Giá trị đơn hàng: &quot; &amp; int_OrderValue.ToString(&quot;N0&quot;) &amp; &quot; VND&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Phí vận chuyển: &quot; &amp; int_ShipFee.ToString(&quot;N0&quot;) &amp; &quot; VND&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Giảm giá: &quot; &amp; int_Discount.ToString(&quot;N0&quot;) &amp; &quot; VND&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Trạng thái voucher: &quot; &amp; str_VoucherStatus &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;------------------------------&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;TỔNG THANH TOÁN: &quot; &amp; int_Total.ToString(&quot;N0&quot;) &amp; &quot; VND&quot;]" />
+          <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="451.2,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;===== KẾT QUẢ ĐƠN HÀNG =====&quot; &amp; Environment.NewLine &amp;&#xA;&quot;Giá trị đơn hàng: &quot; &amp; int_OrderValue.ToString(&quot;N0&quot;) &amp; &quot; VND&quot; &amp; Environment.NewLine &amp;&#xA;&quot;Phí vận chuyển: &quot; &amp; int_ShipFee.ToString(&quot;N0&quot;) &amp; &quot; VND&quot; &amp; Environment.NewLine &amp;&#xA;&quot;Giảm giá: &quot; &amp; int_Discount.ToString(&quot;N0&quot;) &amp; &quot; VND&quot; &amp; Environment.NewLine &amp;&#xA;&quot;Trạng thái voucher: &quot; &amp; str_VoucherStatus &amp; Environment.NewLine &amp;&#xA;&quot;------------------------------&quot; &amp; Environment.NewLine &amp;&#xA;&quot;TỔNG THANH TOÁN: &quot; &amp; int_Total.ToString(&quot;N0&quot;) &amp; &quot; VND&quot;]" />
         </Sequence>
       </TryCatch.Try>
       <TryCatch.Catches>
@@ -204,33 +204,33 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,625.6" sap2010:WorkflowViewState.IdRef="Sequence_9">
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,974.4" sap2010:WorkflowViewState.IdRef="Sequence_9">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <If Condition="[TypeOf exception Is UiPath.Core.BusinessRuleException OrElse (exception.InnerException IsNot Nothing AndAlso TypeOf exception.InnerException Is UiPath.Core.BusinessRuleException)]" DisplayName="Classify caught exception" sap:VirtualizedContainerService.HintSize="451.2,565.6" sap2010:WorkflowViewState.IdRef="If_1">
+              <If Condition="[TypeOf exception Is UiPath.Core.BusinessRuleException OrElse (exception.InnerException IsNot Nothing AndAlso TypeOf exception.InnerException Is UiPath.Core.BusinessRuleException)]" DisplayName="Classify caught exception" sap:VirtualizedContainerService.HintSize="451.2,914.4" sap2010:WorkflowViewState.IdRef="If_1">
                 <If.Then>
-                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,348" sap2010:WorkflowViewState.IdRef="Sequence_10">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:LogMessage DisplayName="Log Business Error" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Business Error: &quot; &amp; If(TypeOf exception Is UiPath.Core.BusinessRuleException, exception.Message, exception.InnerException.Message)]" />
+                    <ui:LogMessage DisplayName="Log Business Error" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Business Error: &quot; &amp; If(TypeOf exception Is UiPath.Core.BusinessRuleException, exception.Message, exception.InnerException.Message)]" />
                     <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Show Business Error" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[&quot;THÔNG BÁO LỖI NGHIỆP VỤ!&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;If(TypeOf exception Is UiPath.Core.BusinessRuleException, exception.Message, exception.InnerException.Message)]" />
                   </Sequence>
                 </If.Then>
                 <If.Else>
-                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,230.4" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,404.8" sap2010:WorkflowViewState.IdRef="Sequence_11">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:LogMessage DisplayName="Log System Error" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Error" Message="[&quot;System Error: &quot; &amp; exception.ToString]" />
+                    <ui:LogMessage DisplayName="Log System Error" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Error" Message="[&quot;System Error: &quot; &amp; exception.ToString]" />
                     <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Show System Error" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;THÔNG BÁO LỖI HỆ THỐNG!&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;exception.Message]" />
                     <Rethrow DisplayName="Rethrow system error" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
                   </Sequence>

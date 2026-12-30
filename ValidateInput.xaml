@@ -105,7 +105,7 @@
       <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="ValidateInput" sap:VirtualizedContainerService.HintSize="847.6,4633.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ValidateInput" sap:VirtualizedContainerService.HintSize="1075.6000000000001,5268.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="str_ExpressTrim" />
       <Variable x:TypeArguments="x:String" Name="str_WeightTrim" />
@@ -168,7 +168,7 @@
         <InArgument x:TypeArguments="x:String">[If(in_strIsExpress, "").Trim]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:LogMessage DisplayName="Log normalized OrderValue" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;OrderValue after Trim='&quot; &amp; str_OrderValTrim &amp; &quot;'&quot;]" />
+    <ui:LogMessage DisplayName="Log normalized OrderValue" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;OrderValue after Trim='&quot; &amp; str_OrderValTrim &amp; &quot;'&quot;]" />
     <If Condition="[String.IsNullOrWhiteSpace(str_OrderValTrim)]" DisplayName="Validate OrderValue required" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_8">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_15">
@@ -181,10 +181,15 @@
         </Sequence>
       </If.Then>
     </If>
-    <TryCatch DisplayName="Parse OrderValue" sap:VirtualizedContainerService.HintSize="486.4,625.6" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Parse OrderValue" sap:VirtualizedContainerService.HintSize="451.2,809.6" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Try>
-        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="484.8,225.6" sap2010:WorkflowViewState.IdRef="Sequence_12">
-          <Assign DisplayName="Assign parsed OrderValue" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_13">
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_12">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Assign parsed OrderValue" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_13">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Int32">[out_intOrderValue]</OutArgument>
             </Assign.To>
@@ -200,8 +205,13 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:FormatException" Name="formatException" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,173.6" sap2010:WorkflowViewState.IdRef="Sequence_13">
-              <Throw DisplayName="Throw invalid OrderValue" Exception="[New UiPath.Core.BusinessRuleException(&quot;OrderValue không hợp lệ: phải là số nguyên không âm.&quot;)]" sap:VirtualizedContainerService.HintSize="451.2,113.6" sap2010:WorkflowViewState.IdRef="Throw_9" />
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_13">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Throw DisplayName="Throw invalid OrderValue" Exception="[New UiPath.Core.BusinessRuleException(&quot;OrderValue không hợp lệ: phải là số nguyên không âm.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_9" />
             </Sequence>
           </ActivityAction>
         </Catch>
@@ -210,8 +220,13 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:OverflowException" Name="overflowException" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,173.6" sap2010:WorkflowViewState.IdRef="Sequence_14">
-              <Throw DisplayName="Throw overflow OrderValue" Exception="[New UiPath.Core.BusinessRuleException(&quot;OrderValue không hợp lệ: phải là số nguyên không âm.&quot;)]" sap:VirtualizedContainerService.HintSize="451.2,113.6" sap2010:WorkflowViewState.IdRef="Throw_10" />
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_14">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Throw DisplayName="Throw overflow OrderValue" Exception="[New UiPath.Core.BusinessRuleException(&quot;OrderValue không hợp lệ: phải là số nguyên không âm.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_10" />
             </Sequence>
           </ActivityAction>
         </Catch>
@@ -282,7 +297,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;Region không hợp lệ: '&quot; &amp; out_strRegion &amp; &quot;'. Các vùng hợp lệ: HCM, MIENNAM, MIENTRUNG, MIENBAC, HAIDAO.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_4" />
+          <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;Region không hợp lệ: '&quot; &amp; out_strRegion &amp; &quot;'. Các vùng hợp lệ: HCM, MienNam, MienTrung, MienBac, HaiDao.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_4" />
         </Sequence>
       </If.Then>
     </If>
